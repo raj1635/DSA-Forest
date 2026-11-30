@@ -203,3 +203,4 @@ tbody tr:nth-child(5) { animation-delay: .2s; } tbody tr:nth-child(n+6) { animat
 @media (prefers-reduced-motion: reduce) { .reveal, .reveal .topic-tile { opacity: 1 !important; transform: none !important; }
   .dsa-tree line { stroke-dashoffset: 0; } .dsa-tree .node { transform: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) { .grad-text, .step-num, .stat strong { background: none; color: CanvasText; } }
