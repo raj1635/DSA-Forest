@@ -22,7 +22,7 @@
     <tbody>
       {% for p in problems %}
       <tr>
-        <td>{{ 'Solved' if p.id in solved else 'Not started' }}</td>
+        <td><span class="status {{ 'solved' if p.id in solved }}">{{ 'Solved' if p.id in solved else 'Not started' }}</span></td>
         <td><a href="{{ url_for('problem_detail', problem_id=p.id) }}">{{ p.title }}</a>{% if p.id in bookmarked %} <span class="tag">Bookmarked</span>{% endif %}</td>
         <td>{{ p.topic }}</td>
         <td><span class="badge {{ p.difficulty|lower }}">{{ p.difficulty }}</span></td>
