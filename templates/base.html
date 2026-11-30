@@ -11,6 +11,7 @@
   {% block head %}{% endblock %}
 </head>
 <body>
+  <canvas id="fireflies" class="fireflies" aria-hidden="true"></canvas>
   <header class="topbar">
     <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark"><svg class="brand-tree" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 5 11h4l-4 6h6v5h2v-5h6l-4-6h4z"/></svg></span> DSA Forest</a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
