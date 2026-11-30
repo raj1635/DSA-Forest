@@ -35,7 +35,10 @@
   const nodes = [...document.querySelectorAll(".dsa-tree .node")];
   const trace = document.getElementById("trace");
   const inorder = [7, 3, 8, 1, 4, 0, 9, 5, 2, 6, 10];
-  if (nodes.length && trace) {
+  if (nodes.length && trace && reduceMotion) {
+    nodes.forEach((n) => n.classList.add("visited"));
+    trace.textContent = inorder.map((i) => nodes[i].textContent.trim()).join(" → ");
+  } else if (nodes.length && trace) {
     let k = 0;
     const visit = () => {
       if (k === 0) { trace.textContent = ""; nodes.forEach((n) => n.classList.remove("visited", "current")); }
@@ -46,7 +49,7 @@
       k = (k + 1) % inorder.length;
       setTimeout(visit, k === 0 ? 2200 : 650);
     };
-    setTimeout(visit, reduceMotion ? 0 : 2400);
+    setTimeout(visit, 2400);
   }
 
   // Reveal sections on scroll
