@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - DSA Forest{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="lead">Your progress is saved automatically.</p>
+
+<section class="grid grid-3">
+  <div class="card stat"><span class="muted">Questions solved</span><strong>{{ stats.solved }}<small> / {{ stats.total }}</small></strong></div>
+  <div class="card stat"><span class="muted">Daily streak</span><strong>{{ stats.streak }}<small> day{{ '' if stats.streak == 1 else 's' }}</small></strong></div>
+  <div class="card stat"><span class="muted">Bookmarked</span><strong>{{ stats.bookmarks }}</strong></div>
+</section>
+
+<section class="grid grid-2">
+  <div class="card">
+    <h2>Progress by level</h2>
+    {% for level, b in stats.by_level.items() %}
+      <div class="bar-row">
+        <div class="bar-label"><span>{{ level }}</span><span class="muted">{{ b.solved }} / {{ b.total }}</span></div>
+        <div class="bar"><div class="bar-fill {{ level|lower }}" style="width: {{ b.percent }}%"></div></div>
+      </div>
+    {% endfor %}
+  </div>
+  {% if challenge %}
+  <div class="card challenge">
+    <h2>Daily challenge</h2>
+    <h3>{{ challenge.title }}</h3>
+    <p><span class="tag">{{ challenge.topic }}</span> <span class="badge {{ challenge.difficulty|lower }}">{{ challenge.difficulty }}</span></p>
+    <a class="btn small" href="{{ url_for('problem_detail', problem_id=challenge.id) }}">Start challenge</a>
+  </div>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Recently solved</h2>
+  {% if recent %}
+    <ul class="list">
+      {% for r in recent %}
+        <li><a href="{{ url_for('problem_detail', problem_id=r.id) }}">{{ r.title }}</a>
+          <span class="tag">{{ r.topic }}</span><span class="muted">{{ r.solved_on }}</span></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">Nothing solved yet. <a href="{{ url_for('problems') }}">Pick your first problem.</a></p>
+  {% endif %}
+</section>
+{% endblock %}
+

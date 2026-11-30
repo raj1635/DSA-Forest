@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DSA Forest{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">{ }</span> DSA Forge</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="nav" id="nav">
+      {% set links = [('index','Home'),('dashboard','Dashboard'),('problems','Problems'),('roadmap','Roadmap'),('patterns','Patterns')] %}
+      {% for endpoint, label in links %}
+        <a href="{{ url_for(endpoint) }}" class="{{ 'active' if request.endpoint == endpoint or (endpoint == 'problems' and request.endpoint == 'problem_detail') }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main class="container">
+    {% if not_found %}
+      <section class="empty">
+        <h1>Page not found</h1>
+        <p>That page or problem does not exist.</p>
+        <a class="btn" href="{{ url_for('problems') }}">Browse problems</a>
+      </section>
+    {% else %}
+      {% block content %}{% endblock %}
+    {% endif %}
+  </main>
+  <footer class="footer">DSA Forge. Practice one problem a day.</footer>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

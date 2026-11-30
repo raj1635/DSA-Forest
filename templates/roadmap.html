@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Roadmap - DSA Forest{% endblock %}
+{% block content %}
+<h1>Learning roadmap</h1>
+<p class="lead">Work through the levels in order. A topic's bar fills as you solve its problems.</p>
+{% for stage in roadmap %}
+<section class="stage">
+  <h2><span class="badge {{ stage.level|lower }}">{{ stage.level }}</span></h2>
+  <p class="muted">{{ stage.summary }}</p>
+  <div class="grid grid-3">
+    {% for name, desc in stage.topics %}
+      {% set b = stats.by_topic[name] %}
+      <a class="card topic" href="{{ url_for('problems', topic=name) }}">
+        <strong>{{ name }}</strong>
+        <span class="muted">{{ desc }}</span>
+        <div class="bar"><div class="bar-fill {{ stage.level|lower }}" style="width: {{ b.percent }}%"></div></div>
+        <span class="muted">{{ b.solved }} / {{ b.total }} solved{% if b.total == 0 %} (problems coming soon){% endif %}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

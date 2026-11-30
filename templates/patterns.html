@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Patterns - DSA Forest{% endblock %}
+{% block content %}
+<h1>DSA patterns</h1>
+<p class="lead">Most interview problems reuse a small set of ideas. Learn to recognise them.</p>
+<div class="grid grid-2">
+  {% for name, summary, use_when, example in patterns %}
+  <article class="card pattern">
+    <h2>{{ name }}</h2>
+    <p>{{ summary }}</p>
+    <p class="muted"><strong>Use it for:</strong> {{ use_when }}</p>
+    <p class="muted"><strong>Classic problem:</strong> {{ example }}</p>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

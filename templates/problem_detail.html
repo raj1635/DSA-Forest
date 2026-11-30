@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ problem.title }} - DSA Forest{% endblock %}
+{% block content %}
+<a class="muted" href="{{ url_for('problems') }}">Back to problems</a>
+<div class="detail-head">
+  <div>
+    <h1>{{ problem.title }}</h1>
+    <p><span class="tag">{{ problem.topic }}</span> <span class="badge {{ problem.difficulty|lower }}">{{ problem.difficulty }}</span>
+      {% if is_solved %}<span class="tag">Solved</span>{% endif %}</p>
+  </div>
+  <button class="btn ghost small" id="bookmark-btn" data-url="{{ url_for('toggle_bookmark', problem_id=problem.id) }}" data-bookmarked="{{ 'true' if is_bookmarked else 'false' }}">
+    {{ 'Remove bookmark' if is_bookmarked else 'Bookmark' }}
+  </button>
+</div>
+
+<div class="workspace">
+  <section class="card">
+    <h2>Description</h2>
+    <p>{{ problem.description }}</p>
+
+    <h3>Examples</h3>
+    {% for ex in problem.examples %}
+      <pre class="code-block">Input:  {{ ex.input }}
+Output: {{ ex.output }}
+{{ ex.explanation }}</pre>
+    {% endfor %}
+
+    <h3>Constraints</h3>
+    <ul>{% for c in problem.constraints %}<li><code>{{ c }}</code></li>{% endfor %}</ul>
+
+    <h3>Hints</h3>
+    {% for h in problem.hints %}
+      <details><summary>Hint {{ loop.index }}</summary><p>{{ h }}</p></details>
+    {% endfor %}
+  </section>
+
+  <section class="card">
+    <h2>Starter code</h2>
+    <pre class="code-block">{{ problem.starter_code }}</pre>
+
+    <h3>Test cases</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Arguments</th><th>Expected</th></tr></thead>
+        <tbody>
+          {% for t in problem.test_cases %}
+            <tr><td><code>{{ t.args|tojson }}</code></td><td><code>{{ t.expected|tojson }}</code></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <details class="solution">
+      <summary>Show Python solution</summary>
+      <pre class="code-block">{{ problem.solution }}</pre>
+    </details>
+  </section>
+</div>
+{% endblock %}

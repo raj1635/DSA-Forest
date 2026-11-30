@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Problems - DSA Forest{% endblock %}
+{% block content %}
+<h1>Problem library</h1>
+<form class="filters" method="get" action="{{ url_for('problems') }}">
+  <input type="search" name="q" placeholder="Search by title" value="{{ selected.q }}">
+  <select name="topic" aria-label="Topic">
+    <option value="">All topics</option>
+    {% for t in topics %}<option value="{{ t }}" {{ 'selected' if t == selected.topic }}>{{ t }}</option>{% endfor %}
+  </select>
+  <select name="difficulty" aria-label="Difficulty">
+    <option value="">All levels</option>
+    {% for l in levels %}<option value="{{ l }}" {{ 'selected' if l == selected.difficulty }}>{{ l }}</option>{% endfor %}
+  </select>
+  <button class="btn small" type="submit">Filter</button>
+</form>
+
+{% if problems %}
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Status</th><th>Title</th><th>Topic</th><th>Level</th></tr></thead>
+    <tbody>
+      {% for p in problems %}
+      <tr>
+        <td>{{ 'Solved' if p.id in solved else 'Not started' }}</td>
+        <td><a href="{{ url_for('problem_detail', problem_id=p.id) }}">{{ p.title }}</a>{% if p.id in bookmarked %} <span class="tag">Bookmarked</span>{% endif %}</td>
+        <td>{{ p.topic }}</td>
+        <td><span class="badge {{ p.difficulty|lower }}">{{ p.difficulty }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<section class="empty"><p>No problems match those filters. <a href="{{ url_for('problems') }}">Clear filters</a></p></section>
+{% endif %}
+{% endblock %}
