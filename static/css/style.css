@@ -153,10 +153,10 @@ summary { cursor: pointer; color: var(--blue); font-weight: 600; }
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 .step h3 { margin-top: .25rem; }
 .topic-tile:hover { border-color: var(--green); box-shadow: 0 10px 30px rgba(52,211,153,.12); }
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
-.reveal .topic-tile { opacity: 0; transform: translateY(12px); transition: opacity .5s ease calc(var(--i) * 40ms), transform .5s ease calc(var(--i) * 40ms), border-color .2s, box-shadow .2s; }
-.reveal.in .topic-tile { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+.js .reveal .topic-tile { opacity: 0; transform: translateY(12px); transition: opacity .5s ease calc(var(--i) * 40ms), transform .5s ease calc(var(--i) * 40ms), border-color .2s, box-shadow .2s; }
+.js .reveal.in .topic-tile { opacity: 1; transform: none; }
 .reveal.in .topic-tile:hover { transform: translateY(-3px); }
 
 @media (max-width: 860px) {
