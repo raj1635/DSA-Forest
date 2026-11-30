@@ -1,39 +1,94 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}DSA Forest{% endblock %}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  {% block head %}{% endblock %}
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">{ }</span> DSA Forge</a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
-    <nav class="nav" id="nav">
-      {% set links = [('index','Home'),('dashboard','Dashboard'),('problems','Problems'),('roadmap','Roadmap'),('patterns','Patterns')] %}
-      {% for endpoint, label in links %}
-        <a href="{{ url_for(endpoint) }}" class="{{ 'active' if request.endpoint == endpoint or (endpoint == 'problems' and request.endpoint == 'problem_detail') }}">{{ label }}</a>
-      {% endfor %}
-    </nav>
-  </header>
-  <main class="container">
-    {% if not_found %}
-      <section class="empty">
-        <h1>Page not found</h1>
-        <p>That page or problem does not exist.</p>
-        <a class="btn" href="{{ url_for('problems') }}">Browse problems</a>
-      </section>
-    {% else %}
-      {% block content %}{% endblock %}
-    {% endif %}
-  </main>
-  <footer class="footer">DSA Forge. Practice one problem a day.</footer>
-  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-  {% block scripts %}{% endblock %}
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}DSA Forest - Grow your DSA skills{% endblock %}
+{% block head %}<script>document.documentElement.classList.add("js");</script>{% endblock %}
+{% block content %}
+<canvas id="fireflies" class="fireflies" aria-hidden="true"></canvas>
+
+<section class="home-hero">
+  <div class="home-hero-text">
+    <span class="pill"><span class="pill-dot"></span> {{ stats.total }} problems across {{ topics|length }} topics</span>
+    <h1 class="home-title">Grow your <span class="grad-text">DSA skills</span>,<br>one branch at a time.</h1>
+    <p class="lead">Master <span class="typed" id="typed" data-words="{{ topics|join('|') }}">{{ topics[0] }}</span><span class="caret" aria-hidden="true"></span> with guided problems, patterns, and a roadmap that grows with you.</p>
+    <div class="actions">
+      <a class="btn glow" href="{{ url_for('problems') }}">Start practicing</a>
+      <a class="btn ghost" href="{{ url_for('roadmap') }}">View roadmap</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong data-count="{{ stats.solved }}">0</strong><span>Solved</span></div>
+      <div><strong data-count="{{ stats.streak }}">0</strong><span>Day streak</span></div>
+      <div><strong data-count="{{ stats.percent }}" data-suffix="%">0%</strong><span>Complete</span></div>
+    </div>
+  </div>
+
+  <div class="tree-stage" aria-hidden="true">
+    <svg class="dsa-tree" viewBox="0 0 400 320">
+      <defs>
+        <linearGradient id="edgeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#38bdf8"/>
+        </linearGradient>
+      </defs>
+      <g class="edges" stroke="url(#edgeGrad)">
+        <line style="--d:.2s" x1="200" y1="40" x2="110" y2="120"/>
+        <line style="--d:.3s" x1="200" y1="40" x2="290" y2="120"/>
+        <line style="--d:.6s" x1="110" y1="120" x2="60" y2="200"/>
+        <line style="--d:.7s" x1="110" y1="120" x2="160" y2="200"/>
+        <line style="--d:.8s" x1="290" y1="120" x2="240" y2="200"/>
+        <line style="--d:.9s" x1="290" y1="120" x2="340" y2="200"/>
+        <line style="--d:1.2s" x1="60" y1="200" x2="35" y2="275"/>
+        <line style="--d:1.3s" x1="60" y1="200" x2="85" y2="275"/>
+        <line style="--d:1.4s" x1="240" y1="200" x2="215" y2="275"/>
+        <line style="--d:1.5s" x1="340" y1="200" x2="365" y2="275"/>
+      </g>
+      <g class="nodes">
+        <g class="node" data-i="0" style="--d:0s"><circle cx="200" cy="40" r="20"/><text x="200" y="45">8</text></g>
+        <g class="node" data-i="1" style="--d:.5s"><circle cx="110" cy="120" r="18"/><text x="110" y="125">4</text></g>
+        <g class="node" data-i="2" style="--d:.6s"><circle cx="290" cy="120" r="18"/><text x="290" y="125">12</text></g>
+        <g class="node" data-i="3" style="--d:1s"><circle cx="60" cy="200" r="16"/><text x="60" y="205">2</text></g>
+        <g class="node" data-i="4" style="--d:1.05s"><circle cx="160" cy="200" r="16"/><text x="160" y="205">6</text></g>
+        <g class="node" data-i="5" style="--d:1.1s"><circle cx="240" cy="200" r="16"/><text x="240" y="205">10</text></g>
+        <g class="node" data-i="6" style="--d:1.15s"><circle cx="340" cy="200" r="16"/><text x="340" y="205">14</text></g>
+        <g class="node" data-i="7" style="--d:1.6s"><circle cx="35" cy="275" r="14"/><text x="35" y="280">1</text></g>
+        <g class="node" data-i="8" style="--d:1.65s"><circle cx="85" cy="275" r="14"/><text x="85" y="280">3</text></g>
+        <g class="node" data-i="9" style="--d:1.7s"><circle cx="215" cy="275" r="14"/><text x="215" y="280">9</text></g>
+        <g class="node" data-i="10" style="--d:1.75s"><circle cx="365" cy="275" r="14"/><text x="365" y="280">15</text></g>
+      </g>
+    </svg>
+    <p class="tree-caption"><span class="mono">inorder()</span> <span id="trace" class="mono muted"></span></p>
+  </div>
+</section>
+
+{% if challenge %}
+<section class="card challenge daily reveal">
+  <div>
+    <span class="pill small">Daily challenge</span>
+    <h2>{{ challenge.title }}</h2>
+    <p><span class="tag">{{ challenge.topic }}</span> <span class="badge {{ challenge.difficulty|lower }}">{{ challenge.difficulty }}</span></p>
+  </div>
+  <a class="btn" href="{{ url_for('problem_detail', problem_id=challenge.id) }}">Solve today's problem</a>
+</section>
+{% endif %}
+
+<section class="reveal">
+  <h2 class="section-title">How DSA Forest works</h2>
+  <div class="grid grid-3 steps">
+    <div class="card step"><span class="step-num">01</span><h3>Plant a seed</h3><p class="muted">Pick a topic from the roadmap and start with beginner problems.</p></div>
+    <div class="card step"><span class="step-num">02</span><h3>Grow branches</h3><p class="muted">Learn the patterns that connect problems, from two pointers to DP.</p></div>
+    <div class="card step"><span class="step-num">03</span><h3>Build your forest</h3><p class="muted">Solve daily, keep your streak, and watch your progress fill in.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2 class="section-title">Explore topics</h2>
+  <div class="grid grid-4 topics-grid">
+    {% for t in topics %}
+      {% set b = stats.by_topic.get(t, {'solved': 0, 'total': 0, 'percent': 0}) %}
+      <a class="card topic topic-tile" style="--i:{{ loop.index0 }}" href="{{ url_for('problems', topic=t) }}">
+        <strong>{{ t }}</strong>
+        <div class="bar"><div class="bar-fill" style="width: {{ b.percent }}%"></div></div>
+        <span class="muted">{{ b.solved }} / {{ b.total }} solved</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/home.js') }}"></script>{% endblock %}
