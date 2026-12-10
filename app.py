@@ -8,7 +8,7 @@ import shutil
 
 from flask import Flask, abort, g, jsonify, render_template, request
 
-BASE_DIR = Path(_file_).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent
 
 SOURCE_DATABASE = BASE_DIR / "database.db"
 
