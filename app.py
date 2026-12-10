@@ -204,7 +204,7 @@ def init_db():
     # Copy the original database to temporary storage on Vercel
     if os.environ.get("VERCEL") and not DATABASE.exists():
         if SOURCE_DATABASE.exists():
-            shutil.copy2(SOURCE_DATABASE, DATABASE)
+            shutil.copyfile(SOURCE_DATABASE, DATABASE)
 
     db = sqlite3.connect(DATABASE)
 
