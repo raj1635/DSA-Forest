@@ -3,11 +3,19 @@ import json
 import sqlite3
 from datetime import date, timedelta
 from pathlib import Path
+import os
+import shutil
 
 from flask import Flask, abort, g, jsonify, render_template, request
 
-BASE_DIR = Path(__file__).resolve().parent
-DATABASE = BASE_DIR / "database.db"
+BASE_DIR = Path(_file_).resolve().parent
+
+SOURCE_DATABASE = BASE_DIR / "database.db"
+
+if os.environ.get("VERCEL"):
+    DATABASE = Path("/tmp/dsa_forest.db")
+else:
+    DATABASE = SOURCE_DATABASE
 USER_ID = 1  # single local learner until accounts are added
 
 app = Flask(__name__)
@@ -192,19 +200,39 @@ def close_db(_exc=None):
 
 
 def init_db():
+
+    # Copy the original database to temporary storage on Vercel
+    if os.environ.get("VERCEL") and not DATABASE.exists():
+        if SOURCE_DATABASE.exists():
+            shutil.copy2(SOURCE_DATABASE, DATABASE)
+
     db = sqlite3.connect(DATABASE)
+
     db.executescript(SCHEMA)
-    db.execute("INSERT OR IGNORE INTO users (id, username) VALUES (?, ?)", (USER_ID, "Learner"))
+
+    db.execute(
+        "INSERT OR IGNORE INTO users (id, username) VALUES (?, ?)",
+        (USER_ID, "Learner")
+    )
+
     if db.execute("SELECT COUNT(*) FROM problems").fetchone()[0] == 0:
         for p in SEED_PROBLEMS:
             db.execute(
-                "INSERT INTO problems (title, topic, difficulty, description, examples, constraints, hints,"
-                " function_name, starter_code, solution, test_cases) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                (p["title"], p["topic"], p["difficulty"], p["description"], json.dumps(p["examples"]),
-                 json.dumps(p["constraints"]), json.dumps(p["hints"]), p["function_name"],
-                 p["starter_code"], p["solution"], json.dumps(p["test_cases"])))
+                "INSERT INTO problems (title, topic, difficulty, description, examples, constraints, hints, function_name, starter_code, solution, test_cases) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (
+                    p["title"], p["topic"], p["difficulty"],
+                    p["description"], json.dumps(p["examples"]),
+                    json.dumps(p["constraints"]),
+                    json.dumps(p["hints"]),
+                    p["function_name"], p["starter_code"],
+                    p["solution"], json.dumps(p["test_cases"])
+                )
+            )
+
     db.commit()
     db.close()
+if os.environ.get("VERCEL"):
+    init_db()
 
 
 def solved_ids():
