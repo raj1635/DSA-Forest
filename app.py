@@ -348,7 +348,8 @@ def not_found(_e):
     return render_template("base.html", not_found=True), 404
 
 
-init_db()
+
 
 if __name__ == "__main__":
+    init_db()
     app.run(debug=True)
